@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineTrack - Reviews</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Website navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Cine<span>Track</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="tvshows.html">TV Shows</a></li>
+            <li><a href="watchlist.html">Watchlist</a></li>
+            <li><a href="reviews.html" class="active">Reviews</a></li>
+        </ul>
+    </nav>
+
+    <!-- Reviews section -->
+    <main class="container">
+        <h2 class="section-title">Write a Review</h2>
+
+        <!-- Review submission form -->
+        <div class="form-box">
+            <form id="reviewForm" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label for="reviewerName">Your Name</label>
+                    <input type="text" id="reviewerName" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewMovieSelect">Select Movie or TV Show</label>
+                    <select id="reviewMovieSelect"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewRating">Rating (1 to 10)</label>
+                    <select id="reviewRating">
+                        <option value="10">10 - Masterpiece</option>
+                        <option value="9">9 - Amazing</option>
+                        <option value="8" selected>8 - Great</option>
+                        <option value="7">7 - Good</option>
+                        <option value="6">6 - Average</option>
+                        <option value="5">5 - Below Average</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewComment">Your Review</label>
+                    <textarea id="reviewComment" rows="3" placeholder="Share your thoughts..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Post Review</button>
+            </form>
+        </div>
+
+        <h2 class="section-title">Recent User Reviews</h2>
+        <div id="reviewsList"></div>
+    </main>
+
+    <!-- Footer section -->
+    <footer>
+        <p>&copy; 2026 CineTrack | College Web Development Project</p>
+    </footer>
+
+    <script src="js/movies.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        loadReviewDropdown();
+        displayReviews();
+    </script>
+</body>
+</html>

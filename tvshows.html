@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineTrack - TV Shows</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Website navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Cine<span>Track</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="tvshows.html" class="active">TV Shows</a></li>
+            <li><a href="watchlist.html">Watchlist</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+    </nav>
+
+    <!-- TV Shows section -->
+    <main class="container">
+        <h2 class="section-title">Explore TV Shows</h2>
+
+        <div class="advanced-filter-panel" style="max-width: 100%;">
+            <div class="search-box" style="justify-content: flex-start; margin-bottom: 0;">
+                <input type="text" id="searchInput" style="flex:1;" placeholder="Search TV shows..." onkeyup="filterMedia('TV Show', 'tvShowsGrid')">
+            </div>
+            <div class="advanced-filter-grid">
+                <select id="genreFilter" onchange="filterMedia('TV Show', 'tvShowsGrid')">
+                    <option value="All">All Genres</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Crime">Crime</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Action">Action</option>
+                </select>
+
+                <select id="yearFilter" onchange="filterMedia('TV Show', 'tvShowsGrid')">
+                    <option value="All">Any Release Year</option>
+                    <option value="2018-plus">2018 & Newer</option>
+                    <option value="2014-2017">2014 – 2017</option>
+                    <option value="before-2014">Before 2014</option>
+                </select>
+
+                <select id="ratingFilter" onchange="filterMedia('TV Show', 'tvShowsGrid')">
+                    <option value="0">Any Rating</option>
+                    <option value="9.0">⭐ 9.0+</option>
+                    <option value="8.5">⭐ 8.5+</option>
+                    <option value="8.0">⭐ 8.0+</option>
+                </select>
+
+                <select id="spotlightFilter" onchange="filterMedia('TV Show', 'tvShowsGrid')">
+                    <option value="All">All Tags</option>
+                    <option value="trending">🔥 Trending</option>
+                    <option value="latest">✨ Latest</option>
+                    <option value="popular">🏆 Most Popular</option>
+                </select>
+
+                <select id="sortFilter" onchange="filterMedia('TV Show', 'tvShowsGrid')">
+                    <option value="default">Sort By: Default</option>
+                    <option value="popularity-desc">Popularity (High to Low)</option>
+                    <option value="rating-desc">Rating (High to Low)</option>
+                    <option value="latest-desc">Latest Release Year</option>
+                </select>
+            </div>
+            <div class="filter-actions-row">
+                <span>Filtered by: TV Series</span>
+                <button type="button" class="btn-reset-filter" onclick="resetFilters('TV Show', 'tvShowsGrid')">Reset Filters</button>
+            </div>
+        </div>
+
+        <div id="tvShowsGrid" class="movie-grid"></div>
+    </main>
+
+    <!-- Footer section -->
+    <footer>
+        <p>&copy; 2026 CineTrack | College Web Development Project</p>
+    </footer>
+
+    <script src="js/movies.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const onlyShows = mediaList.filter(item => item.type === "TV Show");
+        displayCards(onlyShows, "tvShowsGrid");
+    </script>
+</body>
+</html>

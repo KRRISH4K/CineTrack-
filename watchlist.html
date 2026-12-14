@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineTrack - My Watchlist</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Website navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Cine<span>Track</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="tvshows.html">TV Shows</a></li>
+            <li><a href="watchlist.html" class="active">Watchlist</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+    </nav>
+
+    <!-- Watchlist section -->
+    <main class="container">
+        <h2 class="section-title">My Watchlist</h2>
+        <div id="watchlistContainer" class="movie-grid"></div>
+    </main>
+
+    <!-- Footer section -->
+    <footer>
+        <p>&copy; 2026 CineTrack | College Web Development Project</p>
+    </footer>
+
+    <script src="js/movies.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        loadWatchlist();
+    </script>
+</body>
+</html>

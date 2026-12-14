@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineTrack - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Website navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Cine<span>Track</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="tvshows.html">TV Shows</a></li>
+            <li><a href="watchlist.html">Watchlist</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero section -->
+    <header class="hero">
+        <h1>Discover, Track & Review Movies and TV Shows</h1>
+        <p>Your personal cinema companion to explore trending titles, build a custom watchlist, and share your ratings.</p>
+
+        <!-- Advanced Movie & TV Series Filters -->
+        <div class="advanced-filter-panel">
+            <div class="search-box" style="margin-bottom: 0;">
+                <input type="text" id="searchInput" style="flex:1;" placeholder="Search movies or TV shows by title or genre..." onkeyup="filterMedia('All', 'featuredGrid')">
+            </div>
+            <div class="advanced-filter-grid">
+                <select id="typeFilter" onchange="filterMedia('All', 'featuredGrid')">
+                    <option value="All">All Types (Movies & TV)</option>
+                    <option value="Movie">Movies Only</option>
+                    <option value="TV Show">TV Series Only</option>
+                </select>
+
+                <select id="genreFilter" onchange="filterMedia('All', 'featuredGrid')">
+                    <option value="All">All Genres</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Action">Action</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Crime">Crime</option>
+                    <option value="Fantasy">Fantasy</option>
+                </select>
+
+                <select id="yearFilter" onchange="filterMedia('All', 'featuredGrid')">
+                    <option value="All">Any Release Year</option>
+                    <option value="2018-plus">2018 & Newer (Latest Era)</option>
+                    <option value="2014-2017">2014 – 2017</option>
+                    <option value="before-2014">Before 2014 (Classics)</option>
+                    <option value="2019">2019</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2014">2014</option>
+                    <option value="2010">2010</option>
+                    <option value="2008">2008</option>
+                </select>
+
+                <select id="ratingFilter" onchange="filterMedia('All', 'featuredGrid')">
+                    <option value="0">Any Rating</option>
+                    <option value="9.0">⭐ 9.0+ Masterpiece</option>
+                    <option value="8.5">⭐ 8.5+ Acclaimed</option>
+                    <option value="8.0">⭐ 8.0+ Great</option>
+                </select>
+
+                <select id="spotlightFilter" onchange="filterMedia('All', 'featuredGrid')">
+                    <option value="All">All Discovery Tags</option>
+                    <option value="trending">🔥 Trending Now</option>
+                    <option value="latest">✨ Latest Releases</option>
+                    <option value="popular">🏆 Most Popular (94%+)</option>
+                </select>
+
+                <select id="sortFilter" onchange="filterMedia('All', 'featuredGrid')">
+                    <option value="default">Sort By: Featured</option>
+                    <option value="popularity-desc">Popularity (High to Low)</option>
+                    <option value="rating-desc">Rating (Highest First)</option>
+                    <option value="latest-desc">Latest Release Year</option>
+                    <option value="oldest-asc">Oldest Release Year</option>
+                </select>
+            </div>
+            <div class="filter-actions-row">
+                <span id="resultsCount">Showing 8 of 8 titles</span>
+                <button type="button" class="btn-reset-filter" onclick="resetFilters('All', 'featuredGrid')">Reset Filters</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trending movies and shows section -->
+    <main class="container">
+        <h2 class="section-title">Movies & TV Shows Catalog</h2>
+        <div id="featuredGrid" class="movie-grid"></div>
+    </main>
+
+    <!-- Footer section -->
+    <footer>
+        <p>&copy; 2026 CineTrack | College Web Development Project</p>
+    </footer>
+
+    <script src="js/movies.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        displayCards(mediaList, "featuredGrid");
+    </script>
+</body>
+</html>
